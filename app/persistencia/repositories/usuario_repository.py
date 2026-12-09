@@ -21,6 +21,9 @@ class UsuarioRepository:
         modelo = self.db.get(UsuarioModel, usuario_id)
         return self._a_entidad(modelo) if modelo else None
 
+    def contar(self) -> int:
+        return self.db.query(UsuarioModel).count()
+
     def crear(self, usuario: Usuario) -> Usuario:
         modelo = UsuarioModel(
             nombre=usuario.nombre,

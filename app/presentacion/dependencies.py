@@ -62,3 +62,16 @@ def require_role(*roles: Rol):
         return usuario
 
     return verificador
+
+
+def get_usuario_opcional(
+    credenciales: HTTPAuthorizationCredentials | None = Depends(bearer_scheme),
+    db: Session = Depends(get_db),
+) -> Usuario | None:
+    if credenciales is None:
+        return None
+    try:
+        payload = decodificar_token(credenciales.credentials)
+    except jwt.PyJWTError:
+        return None
+    return UsuarioRepository(db).obtener_por_id(int(payload.get("sub", 0)))

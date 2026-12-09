@@ -16,3 +16,7 @@ class ProductoInvalidoError(ReglaNegocioError):
 
 class ProductoNoEncontradoError(ReglaNegocioError):
     pass
+
+
+class PermisoDenegadoError(ReglaNegocioError):
+    pass

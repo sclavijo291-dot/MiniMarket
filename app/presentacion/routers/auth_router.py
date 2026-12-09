@@ -2,10 +2,12 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
 from app.aplicacion.services.auth_service import AuthService
+from app.dominio.entities.rol import Rol
+from app.dominio.entities.usuario import Usuario
 from app.dominio.exceptions import CorreoDuplicadoError, CredencialesInvalidasError
 from app.infraestructura.security import crear_token_acceso
 from app.persistencia.repositories.usuario_repository import UsuarioRepository
-from app.presentacion.dependencies import get_db
+from app.presentacion.dependencies import get_db, get_usuario_opcional
 from app.presentacion.schemas.token_schema import TokenRespuesta
 from app.presentacion.schemas.usuario_schema import (
     UsuarioLogin,
@@ -20,13 +22,28 @@ router = APIRouter(prefix="/auth", tags=["Autenticación"])
     "/registro",
     response_model=UsuarioPublico,
     status_code=status.HTTP_201_CREATED,
-    summary="Registrar un usuario del sistema",
+    summary="Registrar un usuario (el primer usuario es ADMIN; luego solo ADMIN)",
 )
-def registrar_usuario(datos: UsuarioRegistro, db: Session = Depends(get_db)):
-    servicio = AuthService(UsuarioRepository(db))
+def registrar_usuario(
+    datos: UsuarioRegistro,
+    usuario_actual: Usuario | None = Depends(get_usuario_opcional),
+    db: Session = Depends(get_db),
+):
+    repositorio = UsuarioRepository(db)
+    if repositorio.contar() == 0:
+        rol = Rol.ADMIN
+    elif usuario_actual is not None and usuario_actual.rol == Rol.ADMIN:
+        rol = datos.rol
+    else:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Solo un administrador puede registrar usuarios",
+        )
+
+    servicio = AuthService(repositorio)
     try:
         return servicio.registrar(
-            datos.nombre, datos.correo, datos.contrasena, datos.rol
+            datos.nombre, datos.correo, datos.contrasena, rol
         )
     except CorreoDuplicadoError as error:
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(error))

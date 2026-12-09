@@ -54,11 +54,27 @@ Swagger: <http://127.0.0.1:8000/docs>
 | POST   | `/auth/registro`    | Registrar un usuario (contraseña hasheada)    |
 | POST   | `/auth/login`       | Iniciar sesión y obtener el token JWT         |
 | GET    | `/usuarios/perfil`  | Perfil del usuario autenticado (requiere JWT) |
-| POST   | `/productos`        | Registrar un producto (requiere JWT)          |
+| POST   | `/productos`        | Registrar producto (solo ADMIN)               |
 | GET    | `/productos`        | Listar productos (`?solo_activos=true`)       |
 | GET    | `/productos/{id}`   | Consultar un producto por id                  |
-| PATCH  | `/productos/{id}`   | Actualizar precio y/o cantidad disponible     |
-| DELETE | `/productos/{id}`   | Desactivar un producto (baja lógica)          |
+| PATCH  | `/productos/{id}`   | Precio (ADMIN) y/o cantidad (ADMIN/EMPLEADO)  |
+| DELETE | `/productos/{id}`   | Desactivar producto (solo ADMIN)              |
+
+## Roles y permisos
+
+| Acción                                   | ADMIN | EMPLEADO |
+|------------------------------------------|:-----:|:--------:|
+| Registrar usuarios                       |  Sí   |    No    |
+| Consultar productos                      |  Sí   |    Sí    |
+| Registrar productos                      |  Sí   |    No    |
+| Actualizar precio                        |  Sí   |    No    |
+| Actualizar cantidad disponible           |  Sí   |    Sí    |
+| Desactivar productos                     |  Sí   |    No    |
+| Consultar el propio perfil               |  Sí   |    Sí    |
+
+> El **primer usuario** registrado sin token se crea automáticamente como
+> `ADMIN` (bootstrap). A partir de ahí, solo un `ADMIN` autenticado puede
+> registrar nuevos usuarios.
 
 ## Avance
 
@@ -67,5 +83,5 @@ Swagger: <http://127.0.0.1:8000/docs>
 - [x] Login y generación de token JWT
 - [x] Perfil del usuario autenticado
 - [x] CRUD de productos con validaciones de negocio
-- [ ] Autorización por roles
+- [x] Autorización por roles (ADMIN / EMPLEADO) y rechazos de la sustentación
 - [ ] Documentación y evidencias finales

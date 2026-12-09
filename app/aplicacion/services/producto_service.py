@@ -1,7 +1,12 @@
 from decimal import Decimal
 
 from app.dominio.entities.producto import Producto
-from app.dominio.exceptions import ProductoInvalidoError, ProductoNoEncontradoError
+from app.dominio.entities.rol import Rol
+from app.dominio.exceptions import (
+    PermisoDenegadoError,
+    ProductoInvalidoError,
+    ProductoNoEncontradoError,
+)
 from app.persistencia.repositories.producto_repository import ProductoRepository
 
 
@@ -40,7 +45,12 @@ class ProductoService:
         producto_id: int,
         precio: Decimal | None,
         cantidad_disponible: int | None,
+        rol: Rol,
     ) -> Producto:
+        if rol == Rol.EMPLEADO and precio is not None:
+            raise PermisoDenegadoError(
+                "Un empleado solo puede actualizar existencias, no el precio"
+            )
         if precio is None and cantidad_disponible is None:
             raise ProductoInvalidoError(
                 "Debes enviar al menos el precio o la cantidad disponible"

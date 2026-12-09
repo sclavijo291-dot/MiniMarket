@@ -19,7 +19,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="MiniMarket API",
     description="Gestión de productos, inventario y usuarios para un minimarket.",
-    version="0.2.0",
+    version="0.3.0",
     lifespan=lifespan,
 )
 
