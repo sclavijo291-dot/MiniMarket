@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+SQLAlchemy
+PyMySQL
+pydantic
+pydantic-settings
+email-validator
+PyJWT
+bcrypt

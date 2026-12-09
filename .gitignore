@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Variables de entorno (credenciales reales)
+.env
+
+# Logs y pruebas
+*.log
+.pytest_cache/
+.coverage
+htmlcov/
