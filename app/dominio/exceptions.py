@@ -8,3 +8,11 @@ class CorreoDuplicadoError(ReglaNegocioError):
 
 class CredencialesInvalidasError(ReglaNegocioError):
     pass
+
+
+class ProductoInvalidoError(ReglaNegocioError):
+    pass
+
+
+class ProductoNoEncontradoError(ReglaNegocioError):
+    pass

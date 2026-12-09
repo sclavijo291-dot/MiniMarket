@@ -3,8 +3,11 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from app.infraestructura.database import Base, engine
-from app.persistencia.models import usuario_model  # noqa: F401  (registra la tabla)
-from app.presentacion.routers import auth_router, usuarios_router
+from app.persistencia.models import (  # noqa: F401  (registra las tablas)
+    producto_model,
+    usuario_model,
+)
+from app.presentacion.routers import auth_router, productos_router, usuarios_router
 
 
 @asynccontextmanager
@@ -16,12 +19,13 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="MiniMarket API",
     description="Gestión de productos, inventario y usuarios para un minimarket.",
-    version="0.1.0",
+    version="0.2.0",
     lifespan=lifespan,
 )
 
 app.include_router(auth_router.router)
 app.include_router(usuarios_router.router)
+app.include_router(productos_router.router)
 
 
 @app.get("/", tags=["Salud"], summary="Verificar que la API está en línea")

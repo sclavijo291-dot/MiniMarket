@@ -54,6 +54,11 @@ Swagger: <http://127.0.0.1:8000/docs>
 | POST   | `/auth/registro`    | Registrar un usuario (contraseña hasheada)    |
 | POST   | `/auth/login`       | Iniciar sesión y obtener el token JWT         |
 | GET    | `/usuarios/perfil`  | Perfil del usuario autenticado (requiere JWT) |
+| POST   | `/productos`        | Registrar un producto (requiere JWT)          |
+| GET    | `/productos`        | Listar productos (`?solo_activos=true`)       |
+| GET    | `/productos/{id}`   | Consultar un producto por id                  |
+| PATCH  | `/productos/{id}`   | Actualizar precio y/o cantidad disponible     |
+| DELETE | `/productos/{id}`   | Desactivar un producto (baja lógica)          |
 
 ## Avance
 
@@ -61,6 +66,6 @@ Swagger: <http://127.0.0.1:8000/docs>
 - [x] Registro de usuarios con hash y correo único
 - [x] Login y generación de token JWT
 - [x] Perfil del usuario autenticado
-- [ ] CRUD de productos
+- [x] CRUD de productos con validaciones de negocio
 - [ ] Autorización por roles
 - [ ] Documentación y evidencias finales
